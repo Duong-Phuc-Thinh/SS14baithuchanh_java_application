@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Danh sach tai khoan</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<main class="page">
+    <nav class="topbar" aria-label="Dieu huong chinh">
+        <a class="brand" th:href="@{/accounts}">Bank Transfer</a>
+        <div class="nav-links">
+            <a th:href="@{/accounts}" aria-current="page">Tai khoan</a>
+            <a th:href="@{/transfer}">Chuyen tien</a>
+            <a th:href="@{/logs}">Lich su</a>
+            <a th:href="@{/cache-demo}">First-Level Cache</a>
+        </div>
+    </nav>
+
+    <section class="section-header">
+        <div>
+            <h1>Danh sach tai khoan</h1>
+            <p>Theo doi so du hien tai sau moi giao dich.</p>
+        </div>
+        <a class="button" th:href="@{/transfer}">Tao giao dich</a>
+    </section>
+
+    <p class="alert success" th:if="${message}" th:text="${message}"></p>
+    <p class="alert error" th:if="${error}" th:text="${error}"></p>
+
+    <section class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Chu tai khoan</th>
+                <th>So du</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="account : ${accounts}">
+                <td th:text="${account.id}"></td>
+                <td th:text="${account.ownerName}"></td>
+                <td th:text="${#numbers.formatDecimal(account.balance, 0, 'COMMA', 2, 'POINT')}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>
